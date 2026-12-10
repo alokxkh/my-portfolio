@@ -341,9 +341,9 @@
 
 .hero-copy h1 {
   margin: 0;
-  font-family: "Manrope", sans-serif;
-  font-size: clamp(3.65rem, 8vw, 7rem);
-  font-weight: 800;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2rem, 3.75vw, 3rem);
+  font-weight: 700;
   letter-spacing: -0.065em;
   line-height: 0.98;
 }
@@ -351,10 +351,10 @@
 .hero-name {
   display: block;
   margin-top: 0.12em;
-  font-family: "Silkscreen", monospace;
-  font-size: 0.62em;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 6.25vw, 5rem);
   font-weight: 700;
-  letter-spacing: 0.015em;
+  letter-spacing: -0.045em;
   line-height: 1.35;
   color: var(--color-ink);
 }
@@ -460,29 +460,9 @@
   justify-content: space-between;
   overflow: hidden;
   padding: clamp(1.2rem, 3vw, 2rem);
-  border: 1px solid rgba(21, 21, 21, 0.12);
-  background: linear-gradient(130deg, #b9d0e6 0%, #c7b8df 54%, #e8bdc8 100%);
-}
-
-.hero-monogram-panel::before,
-.hero-monogram-panel::after {
-  position: absolute;
-  width: 200px;
-  height: 200px;
-  border: 1px solid rgba(21, 21, 21, 0.13);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-.hero-monogram-panel::before {
-  right: -95px;
-  bottom: 55px;
-}
-
-.hero-monogram-panel::after {
-  right: -65px;
-  bottom: 85px;
+  border: 1px solid rgba(103, 83, 140, 0.2);
+  background: linear-gradient(135deg, #d8cff0 0%, #e6c8df 100%);
+  box-shadow: 0 18px 50px rgba(125, 94, 158, 0.12), 0 0 30px rgba(220, 157, 195, 0.12);
 }
 
 .panel-kicker,
@@ -503,11 +483,11 @@
 .monogram {
   position: relative;
   z-index: 1;
-  font-family: "Silkscreen", monospace;
+  font-family: "Space Grotesk", sans-serif;
   color: rgba(21, 21, 21, 0.86);
   font-size: clamp(6.5rem, 14vw, 10.5rem);
   font-weight: 700;
-  letter-spacing: -0.1em;
+  letter-spacing: -0.09em;
   line-height: 1;
 }
 
@@ -1024,10 +1004,6 @@
     gap: 2.5rem;
   }
 
-  .hero-copy h1 {
-    font-size: clamp(3.15rem, 9.2vw, 5.15rem);
-  }
-
   .hero-side {
     max-width: 320px;
     justify-self: start;
@@ -1100,10 +1076,6 @@
   .hero-layout {
     grid-template-columns: 1fr;
     gap: 2.5rem;
-  }
-
-  .hero-copy h1 {
-    font-size: clamp(3.15rem, 13.7vw, 4.95rem);
   }
 
   .hero-lede {
@@ -1225,13 +1197,9 @@
 }
 
 :root[data-theme="dark"] .hero-monogram-panel {
-  border-color: rgba(243, 239, 232, 0.17);
-  background: linear-gradient(130deg, #263b50 0%, #3d3455 54%, #513943 100%);
-}
-
-:root[data-theme="dark"] .hero-monogram-panel::before,
-:root[data-theme="dark"] .hero-monogram-panel::after {
-  border-color: rgba(243, 239, 232, 0.14);
+  border-color: rgba(229, 211, 243, 0.24);
+  background: linear-gradient(135deg, #49415e 0%, #604653 100%);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22), 0 0 30px rgba(173, 123, 171, 0.1);
 }
 
 :root[data-theme="dark"] .monogram {
