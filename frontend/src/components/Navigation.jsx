@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 
 const links = [
   { label: 'Projects', target: 'projects' },
+  { label: 'Resume', target: 'resume' },
   { label: 'Contact', target: 'contact' },
 ]
 
@@ -15,12 +16,14 @@ const searchItems = [
   { label: 'Experiences', category: 'Section', target: 'experience' },
   { label: 'Certifications', category: 'Section', target: 'certifications' },
   { label: 'Education', category: 'Section', target: 'education' },
+  { label: 'Resume', category: 'Section', target: 'resume' },
   { label: 'Contact', category: 'Section', target: 'contact' },
 ]
 
 export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('')
   const [query, setQuery] = useState('')
   const [theme, setTheme] = useState(() => {
     try {
@@ -32,6 +35,23 @@ export default function Navigation() {
   const menuId = useId()
   const searchId = useId()
   const searchDialogRef = useRef(null)
+
+  useEffect(() => {
+    const sections = links
+      .map(({ target }) => document.getElementById(target))
+      .filter(Boolean)
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0]
+      if (visibleSection) setActiveSection(visibleSection.target.id)
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: [0, 0.2, 0.5, 1] })
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -116,7 +136,13 @@ export default function Navigation() {
             <ul>
               {links.map(({ label, target }) => (
                 <li key={target}>
-                  <a href={'#' + target} onClick={closeMenu}>{label}</a>
+                  <a
+                    href={'#' + target}
+                    onClick={closeMenu}
+                    aria-current={activeSection === target ? 'location' : undefined}
+                  >
+                    {label}
+                  </a>
                 </li>
               ))}
             </ul>
