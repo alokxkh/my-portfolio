@@ -12,7 +12,7 @@ export default function ResumeSection() {
       aria-labelledby="resume-title"
     >
       <div className="container">
-        <SectionHeading eyebrow="07 — RESUME" title="Resume" id="resume-title" />
+        <SectionHeading eyebrow="08 — Resume" title="Resume" id="resume-title" />
         <Reveal className="resume-content">
           <div className="resume-actions">
             <a
