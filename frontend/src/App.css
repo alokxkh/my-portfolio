@@ -89,7 +89,8 @@
 }
 
 .primary-navigation a:hover,
-.primary-navigation a:focus-visible {
+.primary-navigation a:focus-visible,
+.primary-navigation a[aria-current="location"] {
   color: var(--color-accent-dark);
 }
 
@@ -545,6 +546,12 @@
   line-height: 1.7;
 }
 
+.resume-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
 .about-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.7fr);
@@ -633,7 +640,8 @@
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 42rem);
+  justify-content: center;
   gap: 1.3rem;
 }
 
@@ -665,7 +673,8 @@
   color: #665d91;
 }
 
-.project-reveal:nth-child(2) .project-art {
+.project-reveal:nth-child(2) .project-art,
+.project-reveal:only-child .project-art {
   background: linear-gradient(130deg, #f1d7c4 0%, #e9cbd6 54%, #d8cde9 100%);
   color: #66556f;
 }
@@ -818,6 +827,11 @@
   padding: 1.45rem;
   border: 1px solid var(--color-line);
   background: var(--color-white);
+}
+
+.certification-list {
+  display: grid;
+  gap: 1rem;
 }
 
 .credential-icon {
@@ -1234,7 +1248,8 @@
   color: #c0b5eb;
 }
 
-:root[data-theme="dark"] .project-reveal:nth-child(2) .project-art {
+:root[data-theme="dark"] .project-reveal:nth-child(2) .project-art,
+:root[data-theme="dark"] .project-reveal:only-child .project-art {
   background: linear-gradient(130deg, #453743 0%, #493646 54%, #39344e 100%);
   color: #e5c1d0;
 }

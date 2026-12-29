@@ -4,26 +4,17 @@ import {
   Award,
   BookOpen,
   Code2,
-  FileCode2,
-  GitBranch,
-  Leaf,
   Mail,
   Network,
 } from 'lucide-react'
 import Navigation from './components/Navigation.jsx'
 import ProjectCard from './components/ProjectCard.jsx'
 import Reveal from './components/Reveal.jsx'
+import ResumeSection from './components/ResumeSection.jsx'
 import SectionHeading from './components/SectionHeading.jsx'
 import './App.css'
 
 const projects = [
-  {
-    number: '01',
-    title: 'AI Code Reviewer',
-    summary: 'An AI code review project built with FastAPI and Python.',
-    technologies: ['FastAPI', 'Python', 'AI'],
-    Icon: FileCode2,
-  },
   {
     number: '02',
     title: 'The Research Desk',
@@ -31,20 +22,6 @@ const projects = [
     technologies: ['AI agents', 'News sentiment', 'Fact-checking'],
     Icon: Network,
     repository: 'https://github.com/alokxkh/the-research-desk',
-  },
-  {
-    number: '03',
-    title: 'EcoPlay',
-    summary: 'A web project built with React, TypeScript, Tailwind CSS, and Supabase.',
-    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Supabase'],
-    Icon: Leaf,
-  },
-  {
-    number: '04',
-    title: 'GitHub Analyzer',
-    summary: 'A GitHub analysis project built with Flask.',
-    technologies: ['Flask', 'Python'],
-    Icon: GitBranch,
   },
 ]
 
@@ -69,6 +46,23 @@ const skillGroups = [
       'News sentiment',
       'Fact-checking',
     ],
+  },
+]
+
+const certifications = [
+  {
+    issuer: 'Amazon Web Services (AWS)',
+    title: 'AWS Certified Machine Learning Engineer – Associate',
+    score: '825',
+  },
+  {
+    issuer: 'Amazon Web Services (AWS)',
+    title: 'AWS Certified Cloud Practitioner (CLF-C02)',
+    score: '718',
+  },
+  {
+    issuer: 'Andrew Ng (Coursera)',
+    title: 'AI for Everyone',
   },
 ]
 
@@ -266,16 +260,20 @@ function Credentials() {
             title="Certification"
             id="certifications-title"
           />
-          <Reveal className="credential-card">
-            <div className="credential-icon">
-              <Award size={23} strokeWidth={1.5} aria-hidden="true" />
-            </div>
-            <div className="credential-copy">
-              <p className="credential-label">Amazon Web Services</p>
-              <h3>AWS Certified Machine Learning Engineer – Associate</h3>
-            </div>
-            <p className="credential-score">Score <strong>825</strong></p>
-          </Reveal>
+          <div className="certification-list">
+            {certifications.map(({ issuer, title, score }) => (
+              <Reveal className="credential-card" key={title}>
+                <div className="credential-icon">
+                  <Award size={23} strokeWidth={1.5} aria-hidden="true" />
+                </div>
+                <div className="credential-copy">
+                  <p className="credential-label">{issuer}</p>
+                  <h3>{title}</h3>
+                </div>
+                {score && <p className="credential-score">Score <strong>{score}</strong></p>}
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -312,7 +310,7 @@ function Contact() {
       <div className="container contact-layout">
         <div>
           <SectionHeading
-            eyebrow="07 — Contact"
+            eyebrow="08 — Contact"
             title="Let’s connect."
             id="contact-title"
           />
@@ -376,6 +374,7 @@ export default function App() {
         <Projects />
         <Experience />
         <Credentials />
+        <ResumeSection />
         <Contact />
       </main>
       <Footer />
