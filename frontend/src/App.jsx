@@ -8,6 +8,7 @@ import {
   Network,
 } from 'lucide-react'
 import Navigation from './components/Navigation.jsx'
+import ContributionGraph from './components/ContributionGraph.jsx'
 import ProjectCard from './components/ProjectCard.jsx'
 import Reveal from './components/Reveal.jsx'
 import ResumeSection from './components/ResumeSection.jsx'
@@ -76,7 +77,6 @@ function Hero() {
             AI · Full-stack development
           </p>
           <h1 id="hero-title">
-            Hi, I’m
             <span className="hero-name">Alok Kharwar.</span>
           </h1>
           <p className="hero-lede">
@@ -175,8 +175,8 @@ function Skills() {
     <section className="section section-tinted" id="skills" aria-labelledby="skills-title">
       <div className="container">
         <SectionHeading
-          eyebrow="02 — Toolkit"
-          title="Technical skills"
+          eyebrow="02 — Tech stack"
+          title="Tech stack"
           id="skills-title"
           description="Technologies and topics I work with across my projects and studies."
         />
@@ -310,7 +310,7 @@ function Contact() {
       <div className="container contact-layout">
         <div>
           <SectionHeading
-            eyebrow="08 — Contact"
+            eyebrow="09 — Contact"
             title="Let’s connect."
             id="contact-title"
           />
@@ -374,6 +374,7 @@ export default function App() {
         <Projects />
         <Experience />
         <Credentials />
+        <ContributionGraph />
         <ResumeSection />
         <Contact />
       </main>

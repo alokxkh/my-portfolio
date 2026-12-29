@@ -1,21 +1,24 @@
 import { createElement } from 'react'
 import { useEffect, useId, useRef, useState } from 'react'
-import { Menu, Moon, Search, Sun, X } from 'lucide-react'
+import { ArrowDownToLine, Menu, Moon, Search, Sun, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'framer-motion'
 
 const links = [
+  { label: 'About', target: 'about' },
+  { label: 'Stack', target: 'skills' },
   { label: 'Projects', target: 'projects' },
-  { label: 'Resume', target: 'resume' },
+  { label: 'Experience', target: 'experience' },
   { label: 'Contact', target: 'contact' },
 ]
 
 const searchItems = [
   { label: 'About me', category: 'Section', target: 'about' },
-  { label: 'Technical skills', category: 'Section', target: 'skills' },
+  { label: 'Tech stack', category: 'Section', target: 'skills' },
   { label: 'Projects', category: 'Section', target: 'projects' },
   { label: 'Experiences', category: 'Section', target: 'experience' },
   { label: 'Certifications', category: 'Section', target: 'certifications' },
   { label: 'Education', category: 'Section', target: 'education' },
+  { label: 'Contribution graph', category: 'Section', target: 'contributions' },
   { label: 'Resume', category: 'Section', target: 'resume' },
   { label: 'Contact', category: 'Section', target: 'contact' },
 ]
@@ -24,17 +27,25 @@ export default function Navigation() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('')
+  const [isScrolled, setIsScrolled] = useState(false)
   const [query, setQuery] = useState('')
   const [theme, setTheme] = useState(() => {
     try {
-      return window.localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
+      return window.localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
     } catch {
-      return 'light'
+      return 'dark'
     }
   })
   const menuId = useId()
   const searchId = useId()
   const searchDialogRef = useRef(null)
+
+  useEffect(() => {
+    const updateHeader = () => setIsScrolled(window.scrollY > 24)
+    updateHeader()
+    window.addEventListener('scroll', updateHeader, { passive: true })
+    return () => window.removeEventListener('scroll', updateHeader)
+  }, [])
 
   useEffect(() => {
     const sections = links
@@ -72,7 +83,7 @@ export default function Navigation() {
     document.documentElement.dataset.theme = theme
 
     const themeColor = document.querySelector('meta[name="theme-color"]')
-    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#17171c' : '#F0EEE4')
+    if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#1E201E' : '#f2eee5')
 
     try {
       window.localStorage.setItem('portfolio-theme', theme)
@@ -108,7 +119,7 @@ export default function Navigation() {
   }
 
   return (
-    <header className="site-header">
+    <header className={isScrolled ? 'site-header is-scrolled' : 'site-header'}>
       <div className="header-inner">
         <a className="brand" href="#home" onClick={closeMenu}>
           Alok Kharwar<span aria-hidden="true">.</span>
@@ -149,6 +160,10 @@ export default function Navigation() {
           </nav>
 
           <div className="nav-controls">
+            <a className="header-resume" href="/resume.pdf" download="Alok_Kharwar_Resume.pdf">
+              <span>Resume</span>
+              <ArrowDownToLine size={15} aria-hidden="true" />
+            </a>
             <button
               className="search-trigger"
               type="button"
@@ -161,7 +176,6 @@ export default function Navigation() {
             >
               <Search size={17} strokeWidth={1.8} aria-hidden="true" />
               <span>Search</span>
-              <kbd aria-hidden="true">⌘K</kbd>
             </button>
 
             {createElement(
@@ -173,9 +187,9 @@ export default function Navigation() {
                 'aria-pressed': theme === 'dark',
                 onClick: () => setTheme((current) => current === 'light' ? 'dark' : 'light'),
                 animate: {
-                  backgroundColor: theme === 'dark' ? '#292831' : '#ebe9df',
-                  borderColor: theme === 'dark' ? 'rgba(243, 239, 232, 0.2)' : 'rgba(21, 21, 21, 0.14)',
-                  color: theme === 'dark' ? '#f3efe8' : '#151515',
+                  backgroundColor: theme === 'dark' ? '#3c3d37' : '#e6e0d5',
+                  borderColor: theme === 'dark' ? 'rgba(236, 223, 204, 0.2)' : 'rgba(30, 32, 30, 0.16)',
+                  color: theme === 'dark' ? '#ecdfcc' : '#1e201e',
                 },
                 whileHover: { scale: 1.04 },
                 whileTap: { scale: 0.96 },
